@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeBook</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<base target="_blank">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🍽</span>
+      <span class="logo-text">RecipeBook</span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#" class="nav-link active" data-view="all">Home</a>
+      <a href="#" class="nav-link" data-view="favorites">Favorites</a>
+      <a href="#" class="nav-link" data-view="shopping">Shopping List</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1 class="hero-title">
+      Discover & Save <span>Delicious Recipes</span>
+    </h1>
+    <p class="hero-subtitle">
+      Cook smarter. Eat better. Plan your meals with ease.
+    </p>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat">
+        <span class="stat-number" id="totalRecipes">0</span>
+        <span class="stat-label">Recipes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="totalFavorites">0</span>
+        <span class="stat-label">Favorites</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number" id="totalCategories">5</span>
+        <span class="stat-label">Categories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search recipes..." class="search-input">
+        <button class="search-clear" id="searchClear" title="Clear search">✕</button>
+      </div>
+      <select id="categoryFilter" class="category-select">
+        <option value="all">All Categories</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="snack">Snack</option>
+        <option value="dessert">Dessert</option>
+      </select>
+      <button class="btn-add" id="openFormBtn">
+        <span class="btn-icon-plus">+</span> Add Recipe
+      </button>
+    </div>
+
+    <!-- View Title -->
+    <div class="view-header" id="viewHeader">
+      <h2 class="view-title" id="viewTitle">All Recipes</h2>
+      <span class="view-count" id="viewCount">0 recipes</span>
+    </div>
+
+    <!-- Recipe Grid -->
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </main>
+
+  <!-- ADD/EDIT RECIPE MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <h2 id="modalTitle">Add New Recipe</h2>
+
+      <div class="form-group">
+        <label for="recipeName">Recipe Name *</label>
+        <input type="text" id="recipeName" placeholder="e.g. Jollof Rice">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="recipeCategory">Category</label>
+          <select id="recipeCategory">
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snack">Snack</option>
+            <option value="dessert">Dessert</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="recipeCuisine">Cuisine</label>
+          <input type="text" id="recipeCuisine" placeholder="e.g. Nigerian, Italian">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="recipeIngredients">Ingredients (one per line) *</label>
+        <textarea id="recipeIngredients" rows="5" placeholder="Rice&#10;Tomatoes&#10;Onions&#10;Seasoning"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="recipeInstructions">Instructions</label>
+        <textarea id="recipeInstructions" rows="4" placeholder="Step by step instructions..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="recipeEmoji">Emoji (optional)</label>
+        <input type="text" id="recipeEmoji" placeholder="e.g. 🍚" maxlength="2">
+      </div>
+
+      <button class="btn-submit" id="saveRecipeBtn">Save Recipe</button>
+    </div>
+  </div>
+
+  <!-- SHOPPING LIST SIDE PANEL -->
+  <div class="shopping-panel" id="shoppingPanel">
+    <div class="shopping-header">
+      <h2>🛒 Shopping List</h2>
+      <button class="btn-clear-all" id="clearAllShopping">Clear All</button>
+    </div>
+    <div class="shopping-content" id="shoppingContent">
+      <div class="shopping-empty" id="shoppingEmpty">
+        <div class="shopping-empty-icon">🛒</div>
+        <p>Your shopping list is empty</p>
+        <p class="shopping-empty-hint">Click "Shop" on any recipe to add ingredients</p>
+      </div>
+      <div id="shoppingItems"></div>
+    </div>
+    <div class="shopping-footer">
+      <div class="shopping-total" id="shoppingTotal"></div>
+      <button class="btn-close-panel" id="closeShoppingPanel">Close</button>
+    </div>
+  </div>
+
+  <!-- RECIPE DETAIL MODAL -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-modal" id="detailModal">
+      <button class="detail-close" id="detailClose">✕</button>
+      <div class="detail-content" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Made with ❤️ using vanilla JavaScript</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
